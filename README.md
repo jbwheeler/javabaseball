@@ -14,6 +14,20 @@ A full-stack MLB road trip planner. Pick any combination of MLB stadiums, build 
 | Maven | bundled via `./mvnw` |
 | Node | 18+ |
 | npm | 9+ |
+| Mapbox account | Free — mapbox.com |
+
+### 0 — Add your Mapbox token (required)
+
+The interactive map requires a free [Mapbox](https://mapbox.com) access token.
+
+1. Sign up at mapbox.com and copy your **public token** from the dashboard
+2. Open `frontend/src/environments/environment.ts` and replace the placeholder:
+
+```ts
+mapboxToken: 'YOUR_MAPBOX_TOKEN_HERE'  // ← paste your pk.eyJ1... token here
+```
+
+Without this the map page will be blank — everything else (scores, standings, stats, odds, teams, auth) works without it.
 
 ### 1 — Start the backend
 
@@ -37,7 +51,7 @@ The app opens on **http://localhost:4200**.
 
 ### Environment variables (optional)
 
-The defaults below work out of the box for local development. Override via env var or edit `backend/src/main/resources/application.properties`.
+All backend defaults work out of the box for local development. Override via env var or edit `backend/src/main/resources/application.properties`.
 
 | Variable | Default | Purpose |
 |---|---|---|
