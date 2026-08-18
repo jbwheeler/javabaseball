@@ -1,0 +1,28 @@
+.nav-toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+.brand {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.spacer {
+  flex: 1;
+}
+
+a.active {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+.username {
+  font-size: 0.875rem;
+  opacity: 0.85;
+  margin-right: 0.25rem;
+}

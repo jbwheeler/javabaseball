@@ -1,0 +1,53 @@
+<div class="map-page">
+  @if (loading()) {
+    <div class="overlay-center">
+      <mat-spinner diameter="40" />
+    </div>
+  }
+  @if (error()) {
+    <div class="overlay-center error">{{ error() }}</div>
+  }
+
+  <div #mapContainer class="map-container"></div>
+
+  <!-- Badge shown when panel is closed -->
+  @if (tripService.count() > 0 && !showPanel()) {
+    <button class="trip-badge" (click)="showPanel.set(true)">
+      🗺 {{ tripService.count() }} {{ tripService.count() === 1 ? 'stop' : 'stops' }}
+    </button>
+  }
+
+  <!-- Trip panel -->
+  @if (showPanel()) {
+    <div class="trip-panel">
+      <div class="panel-header">
+        <span class="panel-title">Your Trip</span>
+        <span class="stop-count">{{ tripService.count() }} stops</span>
+        <button class="panel-close" (click)="showPanel.set(false)">✕</button>
+      </div>
+
+      <div class="panel-stops">
+        @for (stop of tripService.stops(); track stop.venueId; let i = $index) {
+          <div class="panel-stop">
+            <span class="stop-num" [style.background]="stop.primaryColor">{{ i + 1 }}</span>
+            <div class="stop-text">
+              <div class="stop-venue">{{ stop.venueName }}</div>
+              <div class="stop-team">{{ stop.teamName }}</div>
+            </div>
+            <button class="stop-remove" (click)="removeStop(stop.venueId)">✕</button>
+          </div>
+        }
+        @if (tripService.count() === 0) {
+          <p class="empty-stops">Click a stadium marker to add a stop.</p>
+        }
+      </div>
+
+      <div class="panel-footer">
+        <a routerLink="/trips" mat-stroked-button>Edit Trip</a>
+        @if (tripService.count() > 0) {
+          <button (click)="clearTrip()" class="clear-btn">Clear All</button>
+        }
+      </div>
+    </div>
+  }
+</div>

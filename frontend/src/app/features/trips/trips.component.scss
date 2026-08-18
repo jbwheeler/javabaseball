@@ -1,0 +1,137 @@
+.page-content {
+  padding: 80px 24px 40px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+}
+
+.trip-name-input {
+  font-size: 1.5rem;
+  font-weight: 700;
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  color: #111827;
+  &:focus { border-bottom: 2px solid #3b82f6; }
+}
+
+.stop-count {
+  font-size: 13px;
+  color: #9ca3af;
+  margin: 4px 0 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 64px 24px;
+
+  .empty-icon { font-size: 3rem; margin-bottom: 16px; }
+  p { color: #6b7280; margin: 4px 0; }
+  .empty-sub { font-size: 13px; a { color: #3b82f6; } }
+}
+
+.stops-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 60px;
+}
+
+.stop-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  cursor: default;
+
+  &.cdk-drag-animating { transition: transform 250ms ease; }
+  &.cdk-drag-placeholder { opacity: 0; }
+}
+
+.cdk-drop-list-dragging .stop-card:not(.cdk-drag-placeholder) {
+  transition: transform 250ms ease;
+}
+
+.drag-handle {
+  cursor: grab;
+  color: #d1d5db;
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+  &:active { cursor: grabbing; }
+}
+
+.stop-num-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stop-info {
+  flex: 1;
+  min-width: 0;
+
+  .venue-name {
+    font-size: 14px;
+    font-weight: 600;
+    &.visited { text-decoration: line-through; color: #9ca3af; }
+  }
+  .team-name { font-size: 12px; color: #6b7280; }
+  .location { font-size: 11px; color: #9ca3af; }
+}
+
+.visited-check {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.drag-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.drag-placeholder {
+  background: #f3f4f6;
+  border: 2px dashed #d1d5db;
+  border-radius: 10px;
+  height: 64px;
+}
+
+.cloud-msg {
+  font-size: 13px;
+  color: #059669;
+  margin: -16px 0 16px;
+  font-weight: 500;
+}

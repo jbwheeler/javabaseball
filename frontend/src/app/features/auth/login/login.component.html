@@ -1,0 +1,38 @@
+<div class="auth-container">
+  <mat-card class="auth-card">
+    <mat-card-header>
+      <mat-card-title>⚾ Ballpark Road Trip</mat-card-title>
+      <mat-card-subtitle>Sign in to save and sync your trips</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form (ngSubmit)="submit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" [(ngModel)]="email" name="email" required autocomplete="email">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" [(ngModel)]="password" name="password" required autocomplete="current-password">
+        </mat-form-field>
+
+        @if (error()) {
+          <p class="error-msg" data-cy="error-msg">{{ error() }}</p>
+        }
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="loading()" class="full-width submit-btn" data-cy="submit-btn">
+          @if (loading()) {
+            <mat-spinner diameter="20" />
+          } @else {
+            Sign In
+          }
+        </button>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions class="center-actions">
+      <span>No account? <a routerLink="/register" data-cy="register-link">Create one</a></span>
+    </mat-card-actions>
+  </mat-card>
+</div>

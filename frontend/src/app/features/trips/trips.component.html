@@ -1,0 +1,98 @@
+<div class="page-content">
+  <div class="page-header">
+    <div>
+      <input
+        class="trip-name-input"
+        data-cy="trip-name-input"
+        [value]="tripService.tripName()"
+        (change)="updateName($any($event.target).value)"
+        placeholder="Trip name…"
+      />
+      <p class="stop-count" data-cy="stop-count">
+        {{ tripService.count() }} {{ tripService.count() === 1 ? 'stop' : 'stops' }}
+      </p>
+    </div>
+    <div class="header-actions">
+      <a mat-stroked-button routerLink="/">← Map</a>
+      @if (tripService.count() >= 3) {
+        <button mat-stroked-button (click)="optimizeRoute()" [disabled]="optimizing()" data-cy="optimize-btn">
+          @if (optimizing()) {
+            <mat-spinner diameter="16" />
+          } @else if (optimized()) {
+            ✓ Optimized!
+          } @else {
+            ✨ Optimize Route
+          }
+        </button>
+      }
+      <button mat-stroked-button color="primary" (click)="saveToCloud()" [disabled]="cloudSaving()" data-cy="save-btn">
+        @if (cloudSaving()) {
+          <mat-spinner diameter="16" />
+        } @else {
+          ☁ Save
+        }
+      </button>
+      <button mat-stroked-button (click)="loadFromCloud()" [disabled]="cloudLoading()" data-cy="load-btn">
+        @if (cloudLoading()) {
+          <mat-spinner diameter="16" />
+        } @else {
+          ↓ Load
+        }
+      </button>
+      @if (tripService.count() > 0) {
+        <button mat-stroked-button color="warn" (click)="clearAll()" data-cy="clear-btn">Clear All</button>
+      }
+    </div>
+  </div>
+
+  @if (cloudMsg()) {
+    <p class="cloud-msg" data-cy="cloud-msg">{{ cloudMsg() }}</p>
+  }
+
+  @if (tripService.count() === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">⚾</div>
+      <p>No stops yet.</p>
+      <p class="empty-sub">Go to the <a routerLink="/">Map</a> and click stadium markers to build your trip.</p>
+    </div>
+  } @else {
+    <div
+      cdkDropList
+      [cdkDropListData]="tripService.stops()"
+      class="stops-list"
+      (cdkDropListDropped)="drop($event)"
+    >
+      @for (stop of tripService.stops(); track stop.venueId; let i = $index) {
+        <div class="stop-card" cdkDrag data-cy="stop-card">
+          <!-- Drag preview -->
+          <div class="drag-preview" *cdkDragPreview>
+            <span class="stop-num-badge" [style.background]="stop.primaryColor">{{ i + 1 }}</span>
+            {{ stop.venueName }}
+          </div>
+          <!-- Drag placeholder -->
+          <div class="drag-placeholder" *cdkDragPlaceholder></div>
+
+          <div cdkDragHandle class="drag-handle">⠿</div>
+
+          <span class="stop-num-badge" [style.background]="stop.primaryColor">{{ i + 1 }}</span>
+
+          <div class="stop-info">
+            <div class="venue-name" [class.visited]="stop.visited">{{ stop.venueName }}</div>
+            <div class="team-name">{{ stop.teamName }}</div>
+            <div class="location">{{ stop.city }}, {{ stop.state }}</div>
+          </div>
+
+          <mat-checkbox
+            [checked]="stop.visited"
+            (change)="toggleVisited(stop.venueId)"
+            class="visited-check"
+          >Visited</mat-checkbox>
+
+          <button mat-icon-button color="warn" (click)="removeStop(stop.venueId)" title="Remove">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      }
+    </div>
+  }
+</div>

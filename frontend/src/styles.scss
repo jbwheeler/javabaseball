@@ -1,0 +1,27 @@
+@use '@angular/material' as mat;
+
+// Angular Material 3 theme
+$theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$azure-palette,
+    tertiary: mat.$rose-palette,
+  ),
+));
+
+html {
+  @include mat.all-component-themes($theme);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f9fafb;
+  color: #111827;
+}
+
+@import 'mapbox-gl/dist/mapbox-gl.css';

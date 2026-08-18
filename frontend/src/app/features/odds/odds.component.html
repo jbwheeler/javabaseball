@@ -1,0 +1,67 @@
+<div class="page-content">
+  <div class="page-header">
+    <h1>Betting Odds</h1>
+    <span class="source-tag">via The Odds API</span>
+  </div>
+
+  <mat-tab-group animationDuration="200ms">
+
+    <!-- Game Lines -->
+    <mat-tab label="Today's Lines">
+      @if (loadingGames()) {
+        <div class="centered"><mat-spinner diameter="40" /></div>
+      } @else if (errorGames()) {
+        <div class="error-state"><p>⚠️ {{ errorGames() }}</p></div>
+      } @else if (games().length === 0) {
+        <div class="empty-state"><p>No games with odds available right now.</p></div>
+      } @else {
+        <div class="games-list">
+          @for (game of games(); track game.id) {
+            <div class="game-row">
+              <span class="game-time">{{ game.commenceTime | date:'EEE M/d h:mm a' }}</span>
+              <div class="matchup">
+                <div class="team-line">
+                  <span class="team-name">{{ game.awayTeam }}</span>
+                  <span class="odds-pill" [class]="oddsClass(getBestOdds(game, game.awayTeam))">
+                    {{ formatOdds(getBestOdds(game, game.awayTeam)) }}
+                  </span>
+                </div>
+                <div class="vs-divider">@</div>
+                <div class="team-line">
+                  <span class="team-name">{{ game.homeTeam }}</span>
+                  <span class="odds-pill" [class]="oddsClass(getBestOdds(game, game.homeTeam))">
+                    {{ formatOdds(getBestOdds(game, game.homeTeam)) }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </mat-tab>
+
+    <!-- World Series Futures -->
+    <mat-tab label="World Series Odds">
+      @if (loadingFutures()) {
+        <div class="centered"><mat-spinner diameter="40" /></div>
+      } @else if (errorFutures()) {
+        <div class="error-state"><p>⚠️ {{ errorFutures() }}</p></div>
+      } @else if (sortedWorldSeries().length === 0) {
+        <div class="empty-state"><p>World Series futures not available yet.</p></div>
+      } @else {
+        <div class="futures-list">
+          @for (outcome of sortedWorldSeries(); track outcome.name; let i = $index) {
+            <div class="future-row" [class.top-three]="i < 3">
+              <span class="future-rank">{{ i + 1 }}</span>
+              <span class="future-team">{{ outcome.name }}</span>
+              <span class="odds-pill" [class]="oddsClass(outcome.price)">
+                {{ formatOdds(outcome.price) }}
+              </span>
+            </div>
+          }
+        </div>
+      }
+    </mat-tab>
+
+  </mat-tab-group>
+</div>

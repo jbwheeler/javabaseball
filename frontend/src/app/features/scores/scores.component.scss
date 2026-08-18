@@ -1,0 +1,93 @@
+.page-content {
+  padding: 80px 24px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  h1 { margin: 0; font-size: 1.75rem; }
+  .updated { font-size: 12px; color: #9ca3af; }
+}
+
+.centered {
+  display: flex;
+  justify-content: center;
+  padding: 48px;
+}
+
+.empty {
+  color: #6b7280;
+  text-align: center;
+  padding: 48px;
+}
+
+.error-state {
+  text-align: center;
+  padding: 48px;
+  color: #b91c1c;
+  .error-icon { font-size: 2rem; margin-bottom: 12px; }
+  p { margin: 0; font-size: 14px; }
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.game-card {
+  .state-chip {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: #e5e7eb;
+    color: #374151;
+
+    &.state-live { background: #dcfce7; color: #166534; }
+    &.state-final { background: #f3f4f6; color: #6b7280; }
+    &.state-preview { background: #dbeafe; color: #1e40af; }
+  }
+
+  .matchup {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+  }
+
+  .team {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    &.winner { font-weight: 700; }
+  }
+
+  .team-name { font-size: 13px; }
+
+  .score {
+    font-size: 20px;
+    font-weight: 700;
+    min-width: 28px;
+    text-align: right;
+  }
+
+  .at {
+    color: #9ca3af;
+    font-size: 12px;
+  }
+
+  .record {
+    font-size: 11px;
+    color: #9ca3af;
+    margin-top: 6px;
+  }
+}

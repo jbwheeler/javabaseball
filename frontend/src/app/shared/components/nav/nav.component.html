@@ -1,0 +1,22 @@
+<mat-toolbar color="primary" class="nav-toolbar">
+  <span class="brand">⚾ Ballpark Road Trip</span>
+  <span class="spacer"></span>
+  <a mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Map</a>
+  <a mat-button routerLink="/scores" routerLinkActive="active">Scores</a>
+  <a mat-button routerLink="/standings" routerLinkActive="active">Standings</a>
+  <a mat-button routerLink="/stats" routerLinkActive="active">Stats</a>
+  <a mat-button routerLink="/odds" routerLinkActive="active">Odds</a>
+  <a mat-button routerLink="/teams" routerLinkActive="active">Teams</a>
+  <a mat-button routerLink="/trips" routerLinkActive="active"
+     [matBadge]="tripService.count()"
+     matBadgeColor="warn"
+     matBadgeSize="small"
+     [matBadgeHidden]="tripService.count() === 0">Trips</a>
+
+  @if (auth.isLoggedIn()) {
+    <span class="username" data-cy="username">{{ auth.username() }}</span>
+    <button mat-button (click)="auth.logout()" data-cy="logout-btn">Logout</button>
+  } @else {
+    <a mat-button routerLink="/login" routerLinkActive="active" data-cy="login-link">Login</a>
+  }
+</mat-toolbar>

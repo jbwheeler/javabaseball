@@ -1,0 +1,155 @@
+.page-content {
+  padding: 80px 24px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 32px;
+
+  h1 { margin: 0; font-size: 1.75rem; }
+
+  .season-tag {
+    font-size: 12px;
+    font-weight: 600;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 2px 10px;
+    border-radius: 12px;
+  }
+}
+
+.centered {
+  display: flex;
+  justify-content: center;
+  padding: 48px;
+}
+
+.error-state {
+  text-align: center;
+  padding: 48px;
+  color: #b91c1c;
+  .error-icon { font-size: 2rem; margin-bottom: 12px; }
+  p { margin: 0; font-size: 14px; }
+}
+
+.stat-section {
+  margin-bottom: 40px;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &.hitting-label { color: #b45309; }
+  &.pitching-label { color: #1d4ed8; }
+}
+
+.leaders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.leader-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+
+  .abbr {
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: .03em;
+  }
+
+  .label {
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  &.hitting-header {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  &.pitching-header {
+    background: #dbeafe;
+    color: #1e3a8a;
+  }
+}
+
+.leader-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+}
+
+.leader-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  border-bottom: 1px solid #f3f4f6;
+
+  &:last-child { border-bottom: none; }
+
+  &.top-row {
+    background: #fafafa;
+    .player-name { font-weight: 700; }
+    .stat-value { font-weight: 800; font-size: 1rem; }
+  }
+
+  .rank {
+    font-size: 12px;
+    font-weight: 700;
+    color: #9ca3af;
+    min-width: 16px;
+  }
+
+  .player-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .player-name {
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .team-name {
+    font-size: 11px;
+    color: #9ca3af;
+  }
+
+  .stat-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+    flex-shrink: 0;
+    min-width: 36px;
+    text-align: right;
+  }
+}

@@ -1,0 +1,67 @@
+<div class="page-content">
+  <div class="page-header">
+    <h1>League Leaders</h1>
+    <span class="season-tag">2026 Season</span>
+  </div>
+
+  @if (loading()) {
+    <div class="centered"><mat-spinner diameter="40" /></div>
+  } @else if (error()) {
+    <div class="error-state">
+      <div class="error-icon">⚠️</div>
+      <p>{{ error() }}</p>
+    </div>
+  } @else {
+    <section class="stat-section">
+      <div class="section-label hitting-label">🏏 Hitting</div>
+      <div class="leaders-grid">
+        @for (cat of hitting(); track cat.leaderCategory) {
+          <div class="leader-card">
+            <div class="card-header hitting-header">
+              <span class="abbr">{{ meta(cat.leaderCategory).abbr }}</span>
+              <span class="label">{{ meta(cat.leaderCategory).label }}</span>
+            </div>
+            <ol class="leader-list">
+              @for (entry of cat.leaders; track entry.rank) {
+                <li class="leader-row" [class.top-row]="entry.rank === 1">
+                  <span class="rank">{{ entry.rank }}</span>
+                  <div class="player-info">
+                    <span class="player-name">{{ entry.person.fullName }}</span>
+                    <span class="team-name">{{ entry.team.name }}</span>
+                  </div>
+                  <span class="stat-value">{{ formatValue(cat.leaderCategory, entry.value) }}</span>
+                </li>
+              }
+            </ol>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="stat-section">
+      <div class="section-label pitching-label">⚾ Pitching</div>
+      <div class="leaders-grid">
+        @for (cat of pitching(); track cat.leaderCategory) {
+          <div class="leader-card">
+            <div class="card-header pitching-header">
+              <span class="abbr">{{ meta(cat.leaderCategory).abbr }}</span>
+              <span class="label">{{ meta(cat.leaderCategory).label }}</span>
+            </div>
+            <ol class="leader-list">
+              @for (entry of cat.leaders; track entry.rank) {
+                <li class="leader-row" [class.top-row]="entry.rank === 1">
+                  <span class="rank">{{ entry.rank }}</span>
+                  <div class="player-info">
+                    <span class="player-name">{{ entry.person.fullName }}</span>
+                    <span class="team-name">{{ entry.team.name }}</span>
+                  </div>
+                  <span class="stat-value">{{ formatValue(cat.leaderCategory, entry.value) }}</span>
+                </li>
+              }
+            </ol>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</div>
