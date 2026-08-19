@@ -50,7 +50,25 @@ public class MlbDtos {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record Game(long gamePk, String gameDate, GameStatus status,
-                       GameTeams teams, VenueRef venue) {}
+                       GameTeams teams, VenueRef venue,
+                       Linescore linescore, ProbablePitchers probablePitchers) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record Linescore(Integer currentInning, String currentInningOrdinal,
+                             String inningHalf, Integer outs,
+                             List<LinescoreInning> innings, LinescoreTeams teams) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record LinescoreInning(int num, LinescoreHalf home, LinescoreHalf away) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record LinescoreHalf(Integer runs, Integer hits, Integer errors) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record LinescoreTeams(LinescoreHalf home, LinescoreHalf away) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record ProbablePitchers(PersonRef home, PersonRef away) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record GameStatus(String abstractGameState, String detailedState,

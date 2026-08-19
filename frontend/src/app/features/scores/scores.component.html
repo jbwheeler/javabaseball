@@ -2,7 +2,7 @@
   <div class="page-header">
     <h1>Today's Scores</h1>
     @if (lastUpdated()) {
-      <span class="updated">Updated {{ lastUpdated() | date:'shortTime' }}</span>
+      <span class="updated">Live · updated {{ lastUpdated() | date:'shortTime' }}</span>
     }
   </div>
 
@@ -19,29 +19,100 @@
     <div class="games-grid">
       @for (date of dates(); track date.date) {
         @for (game of date.games; track game.gamePk) {
-          <mat-card class="game-card">
-            <mat-card-content>
-              <div class="state-chip" [class]="'state-' + gameState(game).toLowerCase()">
-                {{ game.status.detailedState }}
+          <div class="game-card" [class]="'state-' + gameState(game)">
+
+            <!-- ── Status bar ─────────────────────────────── -->
+            <div class="card-status">
+              @if (gameState(game) === 'live') {
+                <span class="status-chip live">● LIVE</span>
+                <span class="inning-label">{{ inningLabel(game) }}</span>
+                <span class="outs-label">{{ outsLabel(game) }}</span>
+              } @else if (gameState(game) === 'final') {
+                <span class="status-chip final">Final</span>
+              } @else {
+                <span class="status-chip preview">{{ gameTime(game) }}</span>
+              }
+              <span class="venue-name">{{ game.venue?.name }}</span>
+            </div>
+
+            <!-- ── Away team ───────────────────────────────── -->
+            <div class="matchup">
+              <div class="team-row" [class.winner]="game.teams.away.isWinner">
+                <span class="team-name">{{ game.teams.away.team.name }}</span>
+                <span class="record">{{ game.teams.away.leagueRecord.wins }}-{{ game.teams.away.leagueRecord.losses }}</span>
+                @if (gameState(game) !== 'preview') {
+                  <span class="score" [class.leading]="(game.teams.away.score ?? 0) > (game.teams.home.score ?? 0)">
+                    {{ game.teams.away.score ?? 0 }}
+                  </span>
+                }
               </div>
-              <div class="matchup">
-                <div class="team" [class.winner]="game.teams.away.isWinner">
-                  <span class="team-name">{{ game.teams.away.team.name }}</span>
-                  <span class="score">{{ game.teams.away.score ?? '-' }}</span>
+
+              <!-- ── Home team ──────────────────────────────── -->
+              <div class="team-row" [class.winner]="game.teams.home.isWinner">
+                <span class="team-name">{{ game.teams.home.team.name }}</span>
+                <span class="record">{{ game.teams.home.leagueRecord.wins }}-{{ game.teams.home.leagueRecord.losses }}</span>
+                @if (gameState(game) !== 'preview') {
+                  <span class="score" [class.leading]="(game.teams.home.score ?? 0) > (game.teams.away.score ?? 0)">
+                    {{ game.teams.home.score ?? 0 }}
+                  </span>
+                }
+              </div>
+            </div>
+
+            <!-- ── Linescore (live + final) ───────────────── -->
+            @if (gameState(game) !== 'preview' && innings(game).length > 0) {
+              <div class="linescore-wrap">
+                <table class="linescore">
+                  <thead>
+                    <tr>
+                      <th class="team-col"></th>
+                      @for (inn of innings(game); track inn.num) {
+                        <th>{{ inn.num }}</th>
+                      }
+                      <th class="rhe-sep">R</th>
+                      <th>H</th>
+                      <th>E</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="team-col">{{ game.teams.away.team.name | slice:0:3 | uppercase }}</td>
+                      @for (inn of innings(game); track inn.num) {
+                        <td>{{ inningRuns(inn, 'away') }}</td>
+                      }
+                      <td class="rhe-sep rhe-val">{{ rhe(game, 'away').r }}</td>
+                      <td class="rhe-val">{{ rhe(game, 'away').h }}</td>
+                      <td class="rhe-val">{{ rhe(game, 'away').e }}</td>
+                    </tr>
+                    <tr>
+                      <td class="team-col">{{ game.teams.home.team.name | slice:0:3 | uppercase }}</td>
+                      @for (inn of innings(game); track inn.num) {
+                        <td>{{ inningRuns(inn, 'home') }}</td>
+                      }
+                      <td class="rhe-sep rhe-val">{{ rhe(game, 'home').r }}</td>
+                      <td class="rhe-val">{{ rhe(game, 'home').h }}</td>
+                      <td class="rhe-val">{{ rhe(game, 'home').e }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            }
+
+            <!-- ── Probable pitchers (preview only) ──────── -->
+            @if (gameState(game) === 'preview' && game.probablePitchers) {
+              <div class="pitchers">
+                <div class="pitcher-row">
+                  <span class="pitcher-label">Away SP</span>
+                  <span class="pitcher-name">{{ game.probablePitchers?.away?.fullName ?? 'TBD' }}</span>
                 </div>
-                <div class="at">@</div>
-                <div class="team" [class.winner]="game.teams.home.isWinner">
-                  <span class="team-name">{{ game.teams.home.team.name }}</span>
-                  <span class="score">{{ game.teams.home.score ?? '-' }}</span>
+                <div class="pitcher-row">
+                  <span class="pitcher-label">Home SP</span>
+                  <span class="pitcher-name">{{ game.probablePitchers?.home?.fullName ?? 'TBD' }}</span>
                 </div>
               </div>
-              <div class="record">
-                {{ game.teams.away.leagueRecord.wins }}-{{ game.teams.away.leagueRecord.losses }}
-                vs
-                {{ game.teams.home.leagueRecord.wins }}-{{ game.teams.home.leagueRecord.losses }}
-              </div>
-            </mat-card-content>
-          </mat-card>
+            }
+
+          </div>
         }
       }
     </div>

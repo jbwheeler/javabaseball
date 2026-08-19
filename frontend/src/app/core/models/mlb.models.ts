@@ -57,6 +57,29 @@ export interface Game {
   status: GameStatus;
   teams: { away: GameTeam; home: GameTeam };
   venue: { id: number; name: string };
+  linescore?: Linescore;
+  probablePitchers?: { home?: { id: number; fullName: string }; away?: { id: number; fullName: string } };
+}
+
+export interface Linescore {
+  currentInning?: number;
+  currentInningOrdinal?: string;
+  inningHalf?: string;
+  outs?: number;
+  innings?: LinescoreInning[];
+  teams?: { home: LinescoreHalf; away: LinescoreHalf };
+}
+
+export interface LinescoreInning {
+  num: number;
+  home: LinescoreHalf;
+  away: LinescoreHalf;
+}
+
+export interface LinescoreHalf {
+  runs?: number;
+  hits?: number;
+  errors?: number;
 }
 
 export interface GameStatus {

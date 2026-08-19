@@ -94,7 +94,7 @@ public class MlbService {
 
     public List<ScheduleDate> getSchedule(String date) {
         var response = get(
-            "/schedule?sportId=1&date=" + date + "&hydrate=team,linescore",
+            "/schedule?sportId=1&date=" + date + "&hydrate=team,linescore,probablePitchers",
             ScheduleResponse.class
         );
         return response.dates() != null ? response.dates() : List.of();
