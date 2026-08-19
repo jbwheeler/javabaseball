@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { Subject, timer } from 'rxjs';
 import { switchMap, takeUntil } from 'rxjs/operators';
-import { DatePipe, SlicePipe, UpperCasePipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { ApiService } from '../../core/services/api.service';
 import { ScheduleDate, Game, LinescoreInning } from '../../core/models/mlb.models';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -11,7 +11,7 @@ import { DevNote } from '../../shared/components/dev-notes/dev-notes.model';
 @Component({
   selector: 'app-scores',
   standalone: true,
-  imports: [DatePipe, SlicePipe, UpperCasePipe, MatProgressSpinnerModule, DevNotesComponent],
+  imports: [DatePipe, MatProgressSpinnerModule, DevNotesComponent],
   templateUrl: './scores.component.html',
   styleUrl: './scores.component.scss'
 })

@@ -76,7 +76,7 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <td class="team-col">{{ game.teams.away.team.name | slice:0:3 | uppercase }}</td>
+                      <td class="team-col">{{ game.teams.away.team.abbreviation }}</td>
                       @for (inn of innings(game); track inn.num) {
                         <td>{{ inningRuns(inn, 'away') }}</td>
                       }
@@ -85,7 +85,7 @@
                       <td class="rhe-val">{{ rhe(game, 'away').e }}</td>
                     </tr>
                     <tr>
-                      <td class="team-col">{{ game.teams.home.team.name | slice:0:3 | uppercase }}</td>
+                      <td class="team-col">{{ game.teams.home.team.abbreviation }}</td>
                       @for (inn of innings(game); track inn.num) {
                         <td>{{ inningRuns(inn, 'home') }}</td>
                       }

@@ -89,7 +89,7 @@ export interface GameStatus {
 
 export interface GameTeam {
   score?: number;
-  team: { id: number; name: string };
+  team: { id: number; name: string; abbreviation: string };
   isWinner?: boolean;
   leagueRecord: { wins: number; losses: number; pct: string };
   probablePitcher?: { id: number; fullName: string };

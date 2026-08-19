@@ -34,6 +34,8 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem('bp_token');
     localStorage.removeItem('bp_username');
+    localStorage.removeItem('ballpark-trip');
+    localStorage.removeItem('ballpark-trip-name');
     this.token.set(null);
     this.username.set(null);
     this.router.navigate(['/login']);
