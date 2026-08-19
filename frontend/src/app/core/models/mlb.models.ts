@@ -58,7 +58,6 @@ export interface Game {
   teams: { away: GameTeam; home: GameTeam };
   venue: { id: number; name: string };
   linescore?: Linescore;
-  probablePitchers?: { home?: { id: number; fullName: string }; away?: { id: number; fullName: string } };
 }
 
 export interface Linescore {
@@ -93,6 +92,7 @@ export interface GameTeam {
   team: { id: number; name: string };
   isWinner?: boolean;
   leagueRecord: { wins: number; losses: number; pct: string };
+  probablePitcher?: { id: number; fullName: string };
 }
 
 export interface StandingRecord {

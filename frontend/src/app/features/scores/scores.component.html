@@ -103,11 +103,11 @@
               <div class="pitchers">
                 <div class="pitcher-row">
                   <span class="pitcher-label">Away SP</span>
-                  <span class="pitcher-name">{{ game.probablePitchers?.away?.fullName ?? 'TBD' }}</span>
+                  <span class="pitcher-name">{{ game.teams.away.probablePitcher?.fullName ?? 'TBD' }}</span>
                 </div>
                 <div class="pitcher-row">
                   <span class="pitcher-label">Home SP</span>
-                  <span class="pitcher-name">{{ game.probablePitchers?.home?.fullName ?? 'TBD' }}</span>
+                  <span class="pitcher-name">{{ game.teams.home.probablePitcher?.fullName ?? 'TBD' }}</span>
                 </div>
               </div>
             }

@@ -79,7 +79,7 @@ public class MlbDtos {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record GameTeam(Integer score, TeamRef team, Boolean isWinner,
-                            LeagueRecord leagueRecord) {}
+                            LeagueRecord leagueRecord, PersonRef probablePitcher) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record TeamRef(int id, String name) {}
