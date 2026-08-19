@@ -1,0 +1,40 @@
+<div class="dev-notes-wrapper">
+  @if (open()) {
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Under the Hood</span>
+        <button class="close-btn" (click)="toggle()">✕</button>
+      </div>
+
+      <div class="columns">
+        @if (java().length > 0) {
+          <div class="column">
+            <div class="col-header java-header">☕ Java / Spring Boot</div>
+            @for (note of java(); track note.concept) {
+              <div class="note">
+                <span class="concept">{{ note.concept }}</span>
+                <span class="explanation">{{ note.explanation }}</span>
+              </div>
+            }
+          </div>
+        }
+
+        @if (angular().length > 0) {
+          <div class="column">
+            <div class="col-header angular-header">🅰 Angular</div>
+            @for (note of angular(); track note.concept) {
+              <div class="note">
+                <span class="concept">{{ note.concept }}</span>
+                <span class="explanation">{{ note.explanation }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <button class="fab" (click)="toggle()" [class.active]="open()" title="Under the Hood">
+    <span class="fab-icon">{{ '{' }} {{ '}' }}</span>
+  </button>
+</div>

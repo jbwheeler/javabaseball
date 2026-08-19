@@ -2,6 +2,8 @@ import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { ApiService } from '../../core/services/api.service';
 import { LeaderCategory } from '../../core/models/mlb.models';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { DevNotesComponent } from '../../shared/components/dev-notes/dev-notes.component';
+import { DevNote } from '../../shared/components/dev-notes/dev-notes.model';
 
 const STAT_META: Record<string, { label: string; abbr: string }> = {
   homeRuns:       { label: 'Home Runs',     abbr: 'HR'  },
@@ -17,12 +19,19 @@ const STAT_META: Record<string, { label: string; abbr: string }> = {
 @Component({
   selector: 'app-stats',
   standalone: true,
-  imports: [MatProgressSpinnerModule],
+  imports: [MatProgressSpinnerModule, DevNotesComponent],
   templateUrl: './stats.component.html',
   styleUrl: './stats.component.scss'
 })
 export class StatsComponent implements OnInit {
   private api = inject(ApiService);
+
+  readonly devNotes: DevNote[] = [
+    { tech: 'java', concept: 'Two statGroup calls', explanation: 'The MLB API mixes pitchers into batting stats without statGroup filtering. MlbService makes separate calls with &statGroup=hitting and &statGroup=pitching, then merges the results.' },
+    { tech: 'java', concept: 'List.of() / ArrayList', explanation: 'List.of() creates an immutable list for safe defaults. ArrayList is used when we need to merge two API results into one mutable list before returning.' },
+    { tech: 'angular', concept: 'computed()', explanation: 'Derived signals. hitting and pitching are computed from the categories signal — they recalculate automatically when categories changes, with no manual subscription.' },
+    { tech: 'angular', concept: 'inject()', explanation: 'Functional dependency injection. inject(ApiService) replaces constructor injection — cleaner syntax, works outside the constructor context.' },
+  ];
 
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);

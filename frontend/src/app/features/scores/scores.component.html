@@ -99,7 +99,7 @@
             }
 
             <!-- ── Probable pitchers (preview only) ──────── -->
-            @if (gameState(game) === 'preview' && game.probablePitchers) {
+            @if (gameState(game) === 'preview') {
               <div class="pitchers">
                 <div class="pitcher-row">
                   <span class="pitcher-label">Away SP</span>
@@ -118,3 +118,5 @@
     </div>
   }
 </div>
+
+<app-dev-notes [notes]="devNotes" />

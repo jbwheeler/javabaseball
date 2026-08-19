@@ -10,15 +10,24 @@ import { Stadium } from '../../core/models/mlb.models';
 import { environment } from '../../../environments/environment';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatButtonModule } from '@angular/material/button';
+import { DevNotesComponent } from '../../shared/components/dev-notes/dev-notes.component';
+import { DevNote } from '../../shared/components/dev-notes/dev-notes.model';
 
 @Component({
   selector: 'app-map',
   standalone: true,
-  imports: [RouterLink, MatProgressSpinnerModule, MatButtonModule],
+  imports: [RouterLink, MatProgressSpinnerModule, MatButtonModule, DevNotesComponent],
   templateUrl: './map.component.html',
   styleUrl: './map.component.scss'
 })
 export class MapComponent implements AfterViewInit, OnDestroy {
+  readonly devNotes: DevNote[] = [
+    { tech: 'java', concept: 'Two-call stadium build', explanation: 'The /stadiums endpoint fetches teams and venues separately, joins them by venueId using a Map, then zips coordinates + team colors into Stadium DTOs.' },
+    { tech: 'java', concept: 'Stream.filter(Objects::nonNull)', explanation: 'Some venues have no coordinates. Rather than crashing, nonNull filter drops them cleanly — the stream continues with only valid stadiums.' },
+    { tech: 'angular', concept: 'effect()', explanation: 'Runs whenever tripService.stops() changes. Automatically redraws route line and updates marker styles — no manual subscription or change detection call needed.' },
+    { tech: 'angular', concept: 'AfterViewInit', explanation: 'Mapbox needs the DOM element to exist before initializing. AfterViewInit fires after Angular renders the template — safe to read @ViewChild here.' },
+    { tech: 'angular', concept: 'Event delegation', explanation: 'Popup buttons are raw HTML inside Mapbox — outside Angular\'s zone. A single document-level click handler catches all popup button clicks via closest() instead of binding per-marker.' },
+  ];
   @ViewChild('mapContainer') mapContainer!: ElementRef<HTMLDivElement>;
 
   private readonly api = inject(ApiService);
